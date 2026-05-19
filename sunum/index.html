@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kütüphane Yönetim Sistemi - Final</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 p-8 font-sans">
+
+    <h1 class="text-3xl font-bold text-center mb-8 text-indigo-400">Kütüphane Sistemi: Mimari Karşılaştırma</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto mb-10">
+        <div class="bg-slate-900 p-6 rounded-2xl border border-indigo-500 shadow-lg">
+            <h2 class="text-indigo-400 font-bold mb-2 underline">Java (Klasik OOP)</h2>
+            <p class="text-xs text-slate-400 mb-4 italic">Kapsülleme (Private + Set Denetimi)</p>
+            <pre class="bg-black p-4 rounded text-emerald-400 text-[11px] font-mono">
+public class Kitap {
+  private String isbn;
+  public void setIsbn(String i) {
+    if(i.length() < 5) throw new Error("ERR_ISBN");
+    this.isbn = i;
+  }
+}</pre>
+        </div>
+        <div class="bg-slate-900 p-6 rounded-2xl border border-blue-500 shadow-lg">
+            <h2 class="text-blue-400 font-bold mb-2 underline">C# Record</h2>
+            <p class="text-xs text-slate-400 mb-4 italic">Veri Odaklı Modern Yapı</p>
+            <pre class="bg-black p-4 rounded text-blue-400 text-[11px] font-mono">
+public record Kitap(
+  string Baslik, 
+  string Isbn
+); // Otomatik Get/Set</pre>
+        </div>
+        <div class="bg-slate-900 p-6 rounded-2xl border border-yellow-500 shadow-lg">
+            <h2 class="text-yellow-400 font-bold mb-2 underline">Python Dataclass</h2>
+            <p class="text-xs text-slate-400 mb-4 italic">Hızlı Yazım Süreci</p>
+            <pre class="bg-black p-4 rounded text-yellow-400 text-[11px] font-mono">
+@dataclass
+class Kitap:
+    baslik: str
+    isbn: str</pre>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto bg-slate-900 rounded-3xl border border-slate-700 overflow-hidden">
+        <div class="bg-slate-800 px-6 py-3 flex items-center justify-between border-b border-slate-700">
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">LIBRARY_MANAGEMENT_CONSOLE</span>
+        </div>
+        
+        <div class="p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-sm font-bold mb-2">Kitap ISBN Kaydı</label>
+                    <input id="isbnGiris" type="text" placeholder="ISBN girin (Min 5 karakter)..." class="w-full bg-slate-800 border border-slate-600 p-4 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <button onclick="kayitEt()" class="mt-4 w-full bg-indigo-600 py-3 rounded-xl font-bold hover:bg-indigo-700 transition">Kütüphaneye Ekle</button>
+                </div>
+                <div id="konsol" class="bg-black h-40 overflow-y-auto p-4 rounded-xl border border-slate-700 font-mono text-[13px] text-slate-400 shadow-inner">
+                    <div class="text-slate-600">> Sistem aktif. ISBN denetimi devrede...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const konsol = document.getElementById('konsol');
+
+        function log(mesaj, tip, kod) {
+            const saat = new Date().toLocaleTimeString('tr-TR', { hour12: false });
+            const logEntry = document.createElement('div');
+            const color = tip === 'error' ? 'text-red-400' : 'text-emerald-400';
+            logEntry.innerHTML = `<span class="text-slate-600">[${saat}]</span> <span class="${color}">${tip === 'error' ? '✖' : '✔'} [${kod}] ${mesaj}</span>`;
+            konsol.prepend(logEntry);
+        }
+
+        function kayitEt() {
+            const isbn = document.getElementById('isbnGiris').value;
+            try {
+                // HOCANIN İSTEDİĞİ MANTIKSAL HATA KONTROLÜ
+                if(isbn.length < 5) {
+                    throw { code: "ERR_ISBN_SHORT", msg: "ISBN 5 karakterden kısa olamaz!" };
+                }
+                // Başarılı işlem
+                log("Doğrulandı: " + isbn + " kütüphane envanterine işlendi.", "info", "SUCCESS_200");
+            } catch(e) {
+                // Hata kodlu log
+                log(e.msg, "error", e.code);
+            }
+        }
+    </script>
+</body>
+</html>
